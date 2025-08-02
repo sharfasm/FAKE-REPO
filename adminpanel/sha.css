@@ -1,0 +1,71 @@
+/* ========== Base CSS Reset ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ========== Body Styling ========== */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f2f5;
+  color: #212529;
+}
+
+
+/* Sidebar & Dashboard Styles */
+
+/* Sidebar wrapper */
+#wrapper {
+  display: flex;
+  height: 100vh;
+}
+
+/* Sidebar styles */
+#sidebar-wrapper {
+  width: 250px;
+  min-height: 100vh;
+  transition: all 0.3s ease;
+  background-color: #1c1c1c;
+}
+
+/* Sidebar toggle - collapsed state */
+#wrapper.toggled #sidebar-wrapper {
+  margin-left: -250px;
+}
+
+/* Page content */
+#page-content-wrapper {
+  flex: 1;
+  overflow-x: hidden;
+  background-color: #f8f9fa;
+}
+
+/* Sidebar link styles */
+.list-group-item {
+  border: none;
+  padding: 15px 20px;
+  transition: all 0.3s ease;
+}
+
+.list-group-item:hover {
+  background-color: #343a40;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Navbar */
+.navbar {
+  height: 60px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  #sidebar-wrapper {
+    margin-left: -250px;
+  }
+
+  #wrapper.toggled #sidebar-wrapper {
+    margin-left: 0;
+  }
+}

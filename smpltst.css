@@ -1,0 +1,180 @@
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+header{
+    background-color: black;
+    padding: 10px 20px;
+    position: sticky;
+    top: 0;
+    /* width: 100%; */
+    z-index: 1000;
+
+}
+
+.navbar{
+    display: flex;
+    justify-content: space-between; /* logo left, hamburger right aakkan */
+    align-items: center; /* vertical center aakkunnu */
+    position: relative; /* nav-links center cheyyan use cheyyum */
+}
+
+.nav-links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.logo h1 {
+    color: aquamarine;
+    font-size: larger;
+    animation: slideInLogo 1s ease forwards;
+}
+
+.nav-links {
+      display: flex;
+      /* justify-content: center;
+      align-items: center; */
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+}
+
+
+.nav-links ul{
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-links ul li a {
+  position: relative;
+  text-decoration: none;
+  color: aqua;
+  font-size: 16px;
+  transition: color 0.3s ease;
+  z-index: 1;
+}
+
+.nav-links ul li a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background-color: yellowgreen;
+  left: 0;
+  bottom: -5px;
+  transition: width 0.4s ease;
+}
+
+.nav-links ul li a:hover {
+  color: yellowgreen; /* Color change on hover */
+}
+
+.nav-links ul li a:hover::after {
+  width: 100%; /* Underline expands on hover */
+}
+
+
+/* Hamburger icon default hidden */
+.hamburger {
+  display: none; /* large screen il kaanikkaruthu */
+  flex-direction: column; /* vertical lines */
+  cursor: pointer; /* hand icon aakkan */
+ z-index: 1100;  
+}
+
+.hamburger span {
+  height: 3px;
+  width: 25px;
+  background: white; /* line color */
+  margin: 4px; /* gap between lines */
+  border-radius: 5px; /* smooth corner */
+  transition: 0.4s; /* line change animation */
+}
+
+/* Hide checkbox element */
+.menu-checkbox {
+  display: none; /* visually hide cheyyunnu */
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        position: fixed;
+        top: 60px;
+        left: 0;
+        background-color: bisque;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        opacity: 0;
+        transform: translateY(-20px);
+        transition: all 1s ease-in-out;
+    }
+
+    .nav-links ul {
+        flex-direction: column;
+    }
+
+    .nav-links ul li {
+        margin: 15px 0;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    #menu-toggle:checked + .hamburger + .nav-links {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0); /* smoothly slide down */
+  }
+
+  #menu-toggle:checked + .hamburger span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  #menu-toggle:checked + .hamburger span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  #menu-toggle:checked + .hamburger span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+  }
+  
+/* ✨ Animation Keyframes */
+
+/* Menu li fade in effect */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Logo slide from left */
+@keyframes slideInLogo {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+}

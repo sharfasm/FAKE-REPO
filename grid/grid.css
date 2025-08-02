@@ -1,0 +1,61 @@
+.container {
+
+    display: grid;
+    grid-template-columns:  repeat(3,auto);
+    grid-template-rows: auto auto auto;
+    column-gap: 15px;
+    row-gap: 10px;
+    grid-template-areas: 
+    "main main main"
+    "two sha sha"
+    "two sha sha";
+    
+}
+
+.item {
+    padding: 20px;
+    color: rgb(149, 56, 56);
+    background: rgb(191, 174, 174);
+    font-size: 30px;
+    /* border: 2px solid; */
+}
+
+.item1 {
+
+    background: gray;
+    grid-area: main;
+}
+
+.item2 {
+
+    background: green;
+}
+
+.item3 {
+    background: goldenrod;
+}
+
+.item-big {
+    /* grid-row-start: 2;
+    grid-row-end: span 2;
+    grid-column-start: 2;
+    grid-column-end: 4; */
+
+    /* grid-column: 2 / span 2;
+    grid-row: 2 / span 2; */
+
+    /* grid-area: 2 / 2 / span 2 / span 2; */
+
+    grid-area: sha;
+}
+
+.item-side{
+
+    background: blue;
+    grid-area:  main;
+
+}
+
+
+
+

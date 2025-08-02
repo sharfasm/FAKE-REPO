@@ -1,0 +1,76 @@
+/* Universal selector - applies to all elements */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Element selector - targets all <h1> elements */
+h1 {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin-top: 20px;
+  color: darkblue;
+}
+
+/* ID selector - only applies to the element with id="main-heading" */
+#main-heading {
+  font-size: 32px;
+  background-color: #e0f7fa;
+  padding: 10px;
+}
+
+/* Class selector - applies to elements with class="intro" */
+.intro {
+  font-size: 18px;
+  text-align: center;
+  margin: 10px 0;
+  color: #333;
+}
+
+/* Group selector - styling multiple elements at once */
+p, li {
+  font-family: Verdana;
+}
+
+/* Class selector - for all boxes */
+.box {
+  width: 100px;
+  height: 100px;
+  background-color: lightgray;
+  border: 2px solid #555;
+  margin: 10px;
+  text-align: center;
+  line-height: 100px;
+  transition: 0.3s;
+}
+
+/* Class selector - special box */
+.special {
+  background-color: rgb(209, 181, 20);
+}
+
+/* Descendant selector - targets .box inside .container */
+.container .box:hover {
+  transform: scale(1.1);
+  cursor: pointer;
+}
+
+/* Pseudo-class selector - first list item only */
+li:first-child {
+  color: red;
+  font-weight: bold;
+}
+
+/* Button hover effect using pseudo-class */
+.btn {
+  padding: 10px 20px;
+  background-color: navy;
+  color: white;
+  border: none;
+  margin: 20px;
+}
+
+.btn:hover {
+  background-color: darkred;
+}
